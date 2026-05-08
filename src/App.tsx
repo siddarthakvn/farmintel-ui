@@ -173,16 +173,22 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen transition-colors duration-300 bg-slate-50 dark:bg-[#0B0E14] flex flex-col items-center py-12 px-6">
-      <div className="w-full max-w-3xl space-y-8">
-        <header className="flex flex-col md:flex-row md:items-center justify-between gap-y-6 md:gap-y-0 w-full">
-          <div className="flex flex-col md:flex-row md:items-center gap-y-4 md:gap-y-0 md:space-x-12">
-            <div className="flex items-start justify-between w-full md:w-auto">
-              <div className="w-[110px] md:w-[120px]">
+    <div className="min-h-screen transition-colors duration-500 bg-slate-50 dark:bg-[#080A0F] text-slate-900 dark:text-slate-100 flex flex-col items-center py-12 px-6 selection:bg-emerald-500/30">
+      {/* Background Gradient Orbs */}
+      <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none opacity-20 dark:opacity-40">
+        <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full bg-emerald-500 blur-[120px] animate-pulse"></div>
+        <div className="absolute top-[20%] -right-[10%] w-[35%] h-[35%] rounded-full bg-blue-600 blur-[100px] animate-pulse [animation-delay:2s]"></div>
+      </div>
+
+      <div className="w-full max-w-4xl space-y-10">
+        <header className="flex flex-col md:flex-row md:items-center justify-between gap-y-8 md:gap-y-0 w-full backdrop-blur-md bg-white/40 dark:bg-white/[0.02] p-6 rounded-3xl border border-white/20 dark:border-white/5 shadow-xl">
+          <div className="flex flex-col md:flex-row md:items-center gap-y-6 md:gap-y-0 md:space-x-12">
+            <div className="flex items-center justify-between w-full md:w-auto">
+              <div className="w-[130px] md:w-[150px] transition-transform hover:scale-105 duration-300">
                 <img
                   src="/firmintel_logo.png"
                   alt="FarmIntel Logo"
-                  className="w-[140%] h-auto max-w-none object-contain mb-1"
+                  className="w-full h-auto object-contain filter drop-shadow-md"
                 />
               </div>
               
@@ -197,18 +203,18 @@ function App() {
             </div>
             
             {location && (
-              <div className="flex flex-wrap md:flex-nowrap items-center gap-y-4 gap-x-6 md:gap-x-10 border-t md:border-t-0 md:border-l border-slate-200 dark:border-white/10 pt-4 md:pt-0 md:pl-10">
-                <div className="flex flex-col">
-                  <span className="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Latitude</span>
-                  <span className="text-xs md:text-sm font-mono font-bold text-emerald-500">{location.lat}</span>
+              <div className="flex flex-wrap md:flex-nowrap items-center gap-y-4 gap-x-8 md:gap-x-12 border-t md:border-t-0 md:border-l border-slate-200 dark:border-white/10 pt-6 md:pt-0 md:pl-12">
+                <div className="group cursor-default">
+                  <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-1 block group-hover:text-emerald-500 transition-colors">Latitude</span>
+                  <span className="text-sm md:text-base font-mono font-bold text-slate-700 dark:text-white tabular-nums">{location.lat}</span>
                 </div>
-                <div className="flex flex-col">
-                  <span className="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Longitude</span>
-                  <span className="text-xs md:text-sm font-mono font-bold text-emerald-500">{location.lon}</span>
+                <div className="group cursor-default">
+                  <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-1 block group-hover:text-emerald-500 transition-colors">Longitude</span>
+                  <span className="text-sm md:text-base font-mono font-bold text-slate-700 dark:text-white tabular-nums">{location.lon}</span>
                 </div>
-                <div className="flex flex-col">
-                  <span className="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Last Sync</span>
-                  <span className="text-xs md:text-sm font-mono font-bold text-emerald-500">{location.lastUpdated}</span>
+                <div className="group cursor-default">
+                  <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-1 block group-hover:text-emerald-500 transition-colors">Last Sync</span>
+                  <span className="text-sm md:text-base font-mono font-bold text-emerald-500 tabular-nums animate-pulse">{location.lastUpdated}</span>
                 </div>
               </div>
             )}

@@ -149,44 +149,52 @@ const DataTable: React.FC<DataTableProps> = ({ historicalData }) => {
   return (
     <div className="w-full space-y-6">
       {historicalData && historicalData.length > 0 && (
-        <div className="bg-white dark:bg-white/[0.02] rounded-2xl shadow-xl dark:shadow-2xl p-4 border border-slate-200 dark:border-white/5">
-          <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">
-            Select Time
+        <div className="bg-white/40 dark:bg-white/[0.02] backdrop-blur-md rounded-2xl shadow-xl p-6 border border-slate-200 dark:border-white/5 transition-all">
+          <label className="block text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-3">
+            Timeline Selection
           </label>
-          <select
-            value={selectedTimestamp}
-            onChange={(e) => setSelectedTimestamp(e.target.value)}
-            className="w-full px-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-white/10 rounded-lg text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:text-slate-100"
-          >
-            {historicalData.map((data, idx) => (
-              <option key={idx} value={data.timestamp}>
-                {data.timestamp}
-              </option>
-            ))}
-          </select>
+          <div className="relative group">
+            <select
+              value={selectedTimestamp}
+              onChange={(e) => setSelectedTimestamp(e.target.value)}
+              className="w-full px-5 py-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 transition-all appearance-none cursor-pointer"
+            >
+              {historicalData.map((data, idx) => (
+                <option key={idx} value={data.timestamp}>
+                  {data.timestamp}
+                </option>
+              ))}
+            </select>
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+            </div>
+          </div>
         </div>
       )}
       
-      <div className="w-full bg-white dark:bg-white/[0.02] rounded-2xl shadow-xl dark:shadow-2xl overflow-hidden border border-slate-200 dark:border-white/5 transition-all duration-300">
+      <div className="w-full bg-white dark:bg-white/[0.02] backdrop-blur-xl rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-200 dark:border-white/5 transition-all duration-500">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 dark:bg-white/[0.02] border-b border-slate-200 dark:border-white/5">
-                <th className="px-8 py-5 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest w-[80%]">
-                  Parameter
+              <tr className="bg-slate-50/50 dark:bg-white/[0.01] border-b border-slate-100 dark:border-white/5">
+                <th className="px-10 py-6 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] w-[70%]">
+                  Parameter Analysis
                 </th>
-                <th className="px-8 py-5 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest text-left">
-                  Value
+                <th className="px-10 py-6 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] text-left">
+                  Value Data
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.03]">
+            <tbody className="divide-y divide-slate-100/50 dark:divide-white/[0.02]">
               {loading ? (
                 <tr>
-                  <td colSpan={2} className="px-8 py-12 text-center">
-                    <div className="flex flex-col items-center justify-center space-y-3">
-                      <div className="w-8 h-8 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin"></div>
-                      <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Synchronizing with Matrix...</p>
+                  <td colSpan={2} className="px-10 py-20 text-center">
+                    <div className="flex flex-col items-center justify-center space-y-4">
+                      <div className="relative w-12 h-12">
+                        <div className="absolute inset-0 border-4 border-emerald-500/10 rounded-full"></div>
+                        <div className="absolute inset-0 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+                      </div>
+                      <p className="text-sm font-semibold text-slate-400 dark:text-slate-500 tracking-wider">CONNECTING TO SENSOR NETWORK...</p>
                     </div>
                   </td>
                 </tr>
@@ -201,34 +209,34 @@ const DataTable: React.FC<DataTableProps> = ({ historicalData }) => {
                   <tr 
                     key={param.id} 
                     className={cn(
-                      "transition-all duration-500",
+                      "group transition-all duration-500",
                       lastUpdatedId === param.id 
-                        ? "bg-emerald-50 dark:bg-emerald-500/5" 
-                        : "hover:bg-slate-50/50 dark:hover:bg-white/[0.01]"
+                        ? "bg-emerald-500/10 dark:bg-emerald-500/5" 
+                        : "hover:bg-slate-50/80 dark:hover:bg-white/[0.02]"
                     )}
                   >
-                    <td className="px-8 py-4">
-                      <div className="flex items-center space-x-3">
-                        <span className="text-[10px] font-mono text-slate-400 dark:text-slate-600 w-4">
+                    <td className="px-10 py-5">
+                      <div className="flex items-center space-x-5">
+                        <span className="text-[10px] font-mono font-bold text-slate-300 dark:text-slate-700 w-5">
                           {param.id.toString().padStart(2, '0')}
                         </span>
-                        <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                        <span className="text-sm font-semibold text-slate-600 dark:text-slate-300 group-hover:text-emerald-500 dark:group-hover:text-emerald-400 transition-colors">
                           {param.name}
                         </span>
                       </div>
                     </td>
-                    <td className="px-8 py-4 text-left">
+                    <td className="px-10 py-5 text-left">
                       <div className="inline-flex items-baseline space-x-2">
                         <span className={cn(
-                          "text-sm font-bold font-mono transition-all duration-300",
+                          "text-base font-bold font-mono transition-all duration-300 tabular-nums",
                           lastUpdatedId === param.id 
-                            ? "text-emerald-600 dark:text-emerald-400" 
-                            : "text-slate-900 dark:text-white"
+                            ? "text-emerald-500 scale-110" 
+                            : "text-slate-800 dark:text-white"
                         )}>
                           {param.value}
                         </span>
                         {param.unit && (
-                          <span className="text-[10px] font-medium text-slate-400 dark:text-slate-500">
+                          <span className="text-[10px] font-bold text-slate-400 dark:text-slate-600 uppercase tracking-widest">
                             {param.unit}
                           </span>
                         )}
