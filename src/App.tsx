@@ -24,7 +24,7 @@ const PARAMETER_CONFIG = [
   { id: 16, name: "Phosphorus (P)", key: "P_ppm", unit: "ppm", path: "sensor_data/soil_nutrients" },
   { id: 17, name: "Potassium (K)", key: "K_ppm", unit: "ppm", path: "sensor_data/soil_nutrients" },
   { id: 18, name: "Soil EC", key: "EC_uS", unit: "uS/cm", path: "sensor_data/soil_nutrients" },
-  { id: 19, name: "Total Light Intensity", key: "clear", unit: "", path: "sensor_data/rgb/RGB_TCS34725" },
+  { id: 19, name: "Total Light Intensity", key: "clear", unit: "", path: "sensor_data/RGB_TCS34725" },
   { id: 20, name: "Total Dissolved Solids (TDS)", key: "TDS_ppm", unit: "ppm", path: "sensor_data/soil_physical" },
   { id: 21, name: "Soil Moisture", key: "moisture_pct", unit: "%", path: "sensor_data/soil_physical" },
   { id: 22, name: "Soil Capacity", key: "soil_cap_pct", unit: "%", path: "sensor_data/soil_physical" },
